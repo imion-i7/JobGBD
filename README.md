@@ -1,0 +1,22 @@
+# JobGBD
+
+Pulls in jobs. Reads the fine print. Throws the bad ones into a black hole.
+
+JobGBD is a job search app that runs inside Claude. It reads job postings, scores them against your resume and keeps your notes and applications in one place. It never applies, emails or contacts anyone for you.
+
+This page holds the small add-on for its local search, which uses the AI on your own PC. You don't need it for the Claude Plan search.
+
+## Install the add-on
+
+1. **[Download the add-on](https://github.com/imion-i7/JobGBD/raw/main/jobgbd-helper.mcpb)**
+2. In the Claude desktop app, open **Settings**, then **Desktop app**.
+3. Next to **Extensions**, press **Manage**.
+4. Press **Advanced settings**, then **Install Extension**.
+5. Pick **jobgbd-helper.mcpb** and press **Install**.
+
+## What it can do
+
+- Talk to Ollama, LM Studio, Jan, GPT4All or a similar AI app on your own computer.
+- Read public web pages over https, for job postings and the We Work Remotely job feed.
+
+It can't open your files, run programs or sign in anywhere. The code is in [add-on](add-on) if you want to check.
