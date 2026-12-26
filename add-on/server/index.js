@@ -1,7 +1,7 @@
 // JobGBD helper. It passes messages between JobGBD in Claude and the AI app on this computer, and reads public job pages.
 // It never opens files or runs programs. For the AI it only connects to this computer. For job pages it only opens public https addresses.
 const http = require('http'), https = require('https'), dns = require('dns'), net = require('net'), zlib = require('zlib'), tls = require('tls');
-const VERSION = '0.2.0';
+const VERSION = '0.3.0';
 const fail = (code, message = '') => Object.assign(Error(message || code), { code });
 const conf = k => { const v = String(process.env[k] || '').trim(); return v.startsWith('${') ? '' : v; };
 const KEY = conf('JOBGBD_KEY');
@@ -87,16 +87,16 @@ function allowed(u) { const x = new URL(u); if (x.protocol !== 'https:' || x.por
 const lookup = (h, o, cb) => dns.lookup(h, { ...o, all: true }, (e, l) => { if (e) return cb(e); const ok = l.filter(a => !priv(a.address, a.family)); if (!ok.length) return cb(fail('blocked', "That address can't be opened.")); o.all ? cb(null, ok) : cb(null, ok[0].address, ok[0].family); });
 let ca; try { ca = [...new Set([...tls.getCACertificates('default'), ...tls.getCACertificates('system')])]; } catch { }
 const MAX = 8e6;
-function get(u, hops = 5, end = Date.now() + 25000, extra = {}) {
+function get(u, hops = 5, end = Date.now() + 25000, extra = {}, raw = false) {
   return new Promise((ok, no) => {
     const x = allowed(u), t = setTimeout(() => req.destroy(fail('slow', 'That page took too long.')), Math.max(1, end - Date.now())), stop = e => { clearTimeout(t); no(e); };
     const req = https.request(x, { lookup, ...(ca ? { ca } : {}), headers: { 'User-Agent': 'JobGBD personal job reader', Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.5', 'Accept-Encoding': 'gzip, deflate, br' }, ...extra }, res => {
       const c = res.statusCode;
-      if (c >= 300 && c < 400 && res.headers.location) { res.destroy(); clearTimeout(t); if (!hops) return no(fail('page', 'Too many redirects.')); let to; try { to = new URL(res.headers.location, x).href; } catch { return no(fail('page')); } return get(to, hops - 1, end, extra).then(ok, no); }
+      if (c >= 300 && c < 400 && res.headers.location) { res.destroy(); clearTimeout(t); if (!hops) return no(fail('page', 'Too many redirects.')); let to; try { to = new URL(res.headers.location, x).href; } catch { return no(fail('page')); } return get(to, hops - 1, end, extra, raw).then(ok, no); }
       if (c !== 200) { res.destroy(); return stop(fail('page', 'The page answered with error ' + c + '.')); }
       const z = { gzip: zlib.createGunzip, 'x-gzip': zlib.createGunzip, br: zlib.createBrotliDecompress, deflate: zlib.createInflate }[res.headers['content-encoding']], s = z ? res.pipe(z()) : res, l = []; let size = 0;
       s.on('data', d => { size += d.length; if (size > MAX) { req.destroy(); return stop(fail('page', 'That page is too big.')); } l.push(d); }); s.on('error', stop); res.on('error', stop);
-      s.on('end', () => { clearTimeout(t); const cs = /charset=["']?([\w-]+)/i.exec(res.headers['content-type'] || '')?.[1] || 'utf-8', b = Buffer.concat(l); let v; try { v = new TextDecoder(cs).decode(b); } catch { v = b.toString('utf8'); } ok(v); });
+      s.on('end', () => { clearTimeout(t); const cs = /charset=["']?([\w-]+)/i.exec(res.headers['content-type'] || '')?.[1] || 'utf-8', b = Buffer.concat(l); if (raw) return ok(b); let v; try { v = new TextDecoder(cs).decode(b); } catch { v = b.toString('utf8'); } ok(v); });
     });
     req.on('error', stop); req.end();
   });
@@ -110,12 +110,24 @@ async function page({ url, part = 0 }) {
   const parts = Math.max(1, Math.ceil(p.length / PART)), text = p.slice(part * PART, (part + 1) * PART); if (part >= parts - 1) pages.delete(url); return { text, part, parts };
 }
 
+// ---- JobGBD updates ----
+// Only these two addresses, and nothing is changed on the way. JobGBD checks the file and asks before it uses it.
+const HOME = 'https://raw.githubusercontent.com/imion-i7/JobGBD/main/', FILES = { version: 'version.json', app: 'jobgbd-update.gz' };
+let packed = '';
+async function update({ file = 'version', part = 0 }, from = f => get(HOME + f, 2, undefined, {}, true)) {
+  if (!Object.hasOwn(FILES, file)) throw fail('input', 'No file by that name.');
+  if (file === 'version') return { text: (await from(FILES.version)).toString('utf8').slice(0, 20000) };
+  if (!part) packed = (await from(FILES.app)).toString('base64'); else if (!packed) throw fail('gone', 'The update has to be opened again.');
+  const parts = Math.max(1, Math.ceil(packed.length / PART)), text = packed.slice(part * PART, (part + 1) * PART); if (part >= parts - 1) packed = ''; return { text, part, parts };
+}
+
 // ---- What Claude sees ----
 const HERE = { readOnlyHint: true, destructiveHint: false, openWorldHint: false }, str = m => ({ type: 'string', maxLength: m });
 const TOOLS = [
   { name: 'models', title: 'Find AI apps', description: 'Finds the AI apps running on this computer (Ollama, LM Studio, Jan, GPT4All) and the models in them.', inputSchema: { type: 'object', properties: {}, additionalProperties: false }, annotations: HERE },
   { name: 'ask', title: 'Ask the AI on this computer', description: 'Sends a question to a model on this computer and returns its answer. A slow answer comes back as a job number to ask for again.', inputSchema: { type: 'object', properties: { app: { type: 'string', enum: ['ollama', 'lmstudio', 'jan', 'gpt4all', 'other'] }, model: str(300), system: str(60000), user: str(120000), prompt: str(120000), schema: { type: 'object' }, ctx: { type: 'integer' }, job: str(20) }, additionalProperties: false }, annotations: HERE },
   { name: 'page', title: 'Read a public job page', description: 'Reads one public web page over https, such as a job posting or a job feed. It never signs in.', inputSchema: { type: 'object', properties: { url: str(3000), part: { type: 'integer', minimum: 0, maximum: 60 } }, required: ['url'], additionalProperties: false }, annotations: { ...HERE, openWorldHint: true } },
+  { name: 'update', title: 'Look for a JobGBD update', description: "Reads JobGBD's version number or its newest version from its GitHub page. It only reads. JobGBD changes nothing until the person presses Update.", inputSchema: { type: 'object', properties: { file: { type: 'string', enum: ['version', 'app'] }, part: { type: 'integer', minimum: 0, maximum: 60 } }, additionalProperties: false }, annotations: { ...HERE, openWorldHint: true } },
 ];
 const run = {
   async models() { const apps = await Promise.all(APPS.map(look)); return { version: VERSION, apps, models: apps.find(a => a.id === 'ollama').models }; },
@@ -125,6 +137,7 @@ const run = {
     return wait(id);
   },
   page,
+  update: a => update(a),
 };
 const send = m => process.stdout.write(JSON.stringify(m) + '\n');
 async function handle(m) {
@@ -145,4 +158,4 @@ if (require.main === module) {
   let buf = ''; process.stdin.setEncoding('utf8');
   process.stdin.on('data', d => { buf += d; for (let i; (i = buf.indexOf('\n')) >= 0;) { const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1); if (line) try { handle(JSON.parse(line)); } catch (e) { console.error('bad message', e.message); } } });
   process.stdin.on('end', () => process.exit(0));
-} else module.exports = { allowed, priv, slim, clean, other, get, lookup };
+} else module.exports = { allowed, priv, slim, clean, other, get, lookup, update };

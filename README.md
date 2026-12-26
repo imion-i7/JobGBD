@@ -14,9 +14,22 @@ This page holds the small add-on for its local search, which uses the AI on your
 4. Press **Advanced settings**, then **Install Extension**.
 5. Pick **jobgbd-helper.mcpb** and press **Install**.
 
+Already have an older one? Install the new one the same way, right over it.
+
+## Update JobGBD
+
+Your copy doesn't update by itself. In JobGBD, open **Settings**, then **App**, and press **Check for updates**. Your jobs, notes and settings stay.
+
+No add-on? [Download the update file](https://github.com/imion-i7/JobGBD/raw/main/jobgbd-update.gz) and pick it in the same place.
+
 ## What it can do
 
 - Talk to Ollama, LM Studio, Jan, GPT4All or a similar AI app on your own computer.
 - Read public web pages over https, for job postings and the We Work Remotely job feed.
+- Get JobGBD updates from this page. JobGBD asks before it uses one.
 
 It can't open your files, run programs or sign in anywhere. The code is in [add-on](add-on) if you want to check.
+
+## Credits
+
+City and ZIP code locations come from [zipcodes](https://www.npmjs.com/package/zipcodes) by Dav Glass (BSD license). See [CREDITS.txt](CREDITS.txt).
