@@ -1,6 +1,6 @@
 # JobGBD
 
-**Version 1.0**
+**Version 1.0.1**
 
 Pulls in jobs. Reads the fine print. Throws the bad ones into a black hole.
 
