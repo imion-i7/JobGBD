@@ -1,10 +1,10 @@
 {
  "app": "JobGBD",
- "v": 5,
- "name": "1.0.1",
- "size": 1101566,
- "sha256": "69c342529d22555549ea9eecdce4981ed7573a0cdba44b748f9764d3e9fbfb04",
+ "v": 6,
+ "name": "1.0.2",
+ "size": 1101785,
+ "sha256": "155ed9125566f874b7d10aa5a6bae92b620f88de80be556a4a68f939f57c1e18",
  "notes": [
-  "Fixes how remote jobs are recognized when you search Remote only"
+  "Says clearly that JobGBD is made for a paid Claude plan"
  ]
 }
