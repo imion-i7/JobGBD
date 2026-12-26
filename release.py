@@ -1,0 +1,7 @@
+# Packs a finished JobGBD page for GitHub. Usage: python3 release.py page.html folder "note" "note"
+import sys,re,json,gzip,hashlib,base64
+p,out,notes=sys.argv[1],sys.argv[2],sys.argv[3:]
+h=open(p,'rb').read(); v=int(re.search(rb'APPV=(\d+)',h).group(1))
+m={'app':'JobGBD','v':v,'size':len(h),'sha256':hashlib.sha256(h).hexdigest(),'notes':notes}
+z=gzip.compress(json.dumps(m).encode()+b'\n'+h,9,mtime=0)
+open(out+'/version.json','w').write(json.dumps(m,indent=1)); open(out+'/jobgbd-update.gz','wb').write(z); open(out+'/jobgbd-update.txt','w').write(base64.b64encode(z).decode()); open(out+'/index.html','wb').write(h); print(v,len(z))

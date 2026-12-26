@@ -2,9 +2,9 @@
   "manifest_version": "0.3",
   "name": "jobgbd-helper",
   "display_name": "jobgbd-helper",
-  "version": "0.3.0",
+  "version": "0.2.0",
   "description": "Lets JobGBD use the AI on your own PC, and read public job pages. It can't open your files or run programs.",
-  "long_description": "JobGBD's local search uses this to talk to the AI app on your computer (Ollama, LM Studio, Jan, GPT4All or one like them), to read the public We Work Remotely job feed, to open the public pages of jobs it found, and to get JobGBD updates from GitHub. It has no access to your files, your browser or your accounts.",
+  "long_description": "JobGBD's free search uses this to talk to the AI app on your computer (Ollama, LM Studio, Jan, GPT4All or one like them), to read the public We Work Remotely job feed, and to open the public pages of jobs it found. It has no access to your files, your browser or your accounts.",
   "author": { "name": "JobGBD" },
   "license": "MIT",
   "server": {
@@ -23,8 +23,7 @@
   "tools": [
     { "name": "models", "description": "Finds the AI apps running on this computer and the models in them" },
     { "name": "ask", "description": "Sends a question to a model on this computer and returns its answer" },
-    { "name": "page", "description": "Reads one public web page, such as a job posting" },
-    { "name": "update", "description": "Reads the newest JobGBD version from its GitHub page" }
+    { "name": "page", "description": "Reads one public web page, such as a job posting" }
   ],
   "compatibility": { "platforms": ["win32", "darwin"], "runtimes": { "node": ">=18.0.0" } }
 }
