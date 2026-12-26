@@ -1,11 +1,10 @@
 {
  "app": "JobGBD",
- "v": 7,
- "name": "1.0.3",
- "size": 1102223,
- "sha256": "4e3e03634e5340774e63b65289ab485dbf16e98ac84825175db2b24299899b29",
+ "v": 8,
+ "name": "1.0.4",
+ "size": 1102288,
+ "sha256": "bcbaad584bbbfc03e690c260c6625e6fd0a198bd685aad20b5296fc2ec13862a",
  "notes": [
-  "Credits for the sounds",
-  "JobGBD is now open source under the MIT license"
+  "The black hole sits evenly between the folder menu and the bottom of the window when there aren't many folders"
  ]
 }
