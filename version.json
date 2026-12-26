@@ -1,10 +1,11 @@
 {
  "app": "JobGBD",
- "v": 6,
- "name": "1.0.2",
- "size": 1101785,
- "sha256": "155ed9125566f874b7d10aa5a6bae92b620f88de80be556a4a68f939f57c1e18",
+ "v": 7,
+ "name": "1.0.3",
+ "size": 1102223,
+ "sha256": "4e3e03634e5340774e63b65289ab485dbf16e98ac84825175db2b24299899b29",
  "notes": [
-  "Says clearly that JobGBD is made for a paid Claude plan"
+  "Credits for the sounds",
+  "JobGBD is now open source under the MIT license"
  ]
 }

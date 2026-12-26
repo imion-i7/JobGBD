@@ -1,3 +1,12 @@
+JobGBD's own code is under the MIT license (see LICENSE). The parts below were made by other people and are not covered by it.
+
+== Sounds ==
+The sounds in JobGBD were cut from these videos. They belong to the people who made them:
+- https://www.youtube.com/watch?v=FrIOfAGy9Bc
+- https://www.youtube.com/watch?v=OOOm7jZicEg
+- https://www.youtube.com/watch?v=3pPuiY7qm7E
+
+== City and ZIP code locations ==
 City and ZIP code locations in JobGBD come from the "zipcodes" package. Its license:
 
 Software License Agreement (BSD License)

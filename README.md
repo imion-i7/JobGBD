@@ -1,6 +1,6 @@
 # JobGBD
 
-**Version 1.0.2**
+**Version 1.0.3**
 
 Pulls in jobs. Reads the fine print. Throws the bad ones into a black hole.
 
@@ -36,4 +36,14 @@ It can't open your files, run programs or sign in anywhere. The code is in [add-
 
 ## Credits
 
+The sounds were cut from these videos and belong to the people who made them:
+
+- https://www.youtube.com/watch?v=FrIOfAGy9Bc
+- https://www.youtube.com/watch?v=OOOm7jZicEg
+- https://www.youtube.com/watch?v=3pPuiY7qm7E
+
 City and ZIP code locations come from [zipcodes](https://www.npmjs.com/package/zipcodes) by Dav Glass (BSD license). See [CREDITS.txt](CREDITS.txt).
+
+## License
+
+JobGBD's own code is under the [MIT license](LICENSE). You can use it, copy it and change it for free. It comes as is, with no warranty. The license doesn't cover the sounds or the city and ZIP code data listed above.
