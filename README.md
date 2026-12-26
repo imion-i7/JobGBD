@@ -1,10 +1,12 @@
 # JobGBD
 
+**Version 1.0**
+
 Pulls in jobs. Reads the fine print. Throws the bad ones into a black hole.
 
 JobGBD is a job search app that runs inside Claude. It reads job postings, scores them against your resume and keeps your notes and applications in one place. It never applies, emails or contacts anyone for you.
 
-This page holds the small add-on for its local search, which uses the AI on your own PC. You don't need it for the Claude Plan search.
+This page holds the app's update files and the small add-on for its local search, which uses the AI on your own PC. You don't need the add-on for the Claude Plan search.
 
 ## Install the add-on
 

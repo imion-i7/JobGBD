@@ -1,11 +1,14 @@
 {
  "app": "JobGBD",
- "v": 3,
- "size": 1101476,
- "sha256": "7b14876d1d99c8f5241033b5f8cb55e3c8e013169140244d184ac7301455b64c",
+ "v": 4,
+ "name": "1.0",
+ "size": 1101524,
+ "sha256": "33d62b0a91b33d380b229c87deb5f9c49277240f42e6893fa502b9bcefd306f7",
  "notes": [
-  "Faster folders, search box and stars",
-  "The local search finishes sooner",
-  "Same look and same results"
+  "First public version",
+  "Basic and Advanced setup",
+  "Remote only, Near me, My state or Any, with miles on each job",
+  "Search with Claude or with an AI on your own PC",
+  "A How to use guide in settings"
  ]
 }
