@@ -1,12 +1,12 @@
 {
  "app": "JobGBD",
- "v": 11,
- "name": "1.2.1",
- "size": 1112460,
- "sha256": "d314233ca604b49c5fec7548abd0c48723c5839dfe198c1321e630172c55ea6c",
+ "v": 12,
+ "name": "1.2.2",
+ "size": 1114423,
+ "sha256": "bd1d9021f50c5ff9f1938c29b54f3243bffdad6b53a1675563ce32ae2a68b7ea",
  "notes": [
-  "Jobs in Needs a Look: each search now carries on where the last one stopped, and takes short breaks when Indeed stops answering.",
-  "Postings that are gone are marked closed. You can still see them in Left Out and move them back.",
-  "Alert emails: Monster and Glassdoor jobs now get their own link, and the Claude search saves clean links too."
+  "If you picked No travel at all: jobs that only say something vague, like travel if required, now go to Needs a Look instead of being hidden.",
+  "Jobs in Needs a Look: each search carries on where the last one stopped, and postings that are gone are marked closed.",
+  "Alert emails: Monster and Glassdoor jobs get their own link, and the Claude search saves clean links too."
  ]
 }
