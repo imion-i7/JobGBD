@@ -1,12 +1,12 @@
 {
  "app": "JobGBD",
- "v": 12,
- "name": "1.2.2",
- "size": 1114423,
- "sha256": "bd1d9021f50c5ff9f1938c29b54f3243bffdad6b53a1675563ce32ae2a68b7ea",
+ "v": 13,
+ "name": "1.2.3",
+ "size": 1116151,
+ "sha256": "f3a095f2b503f1d229e33bcac740f25d3f89d0945867bf5cfc826e1300189057",
  "notes": [
-  "If you picked No travel at all: jobs that only say something vague, like travel if required, now go to Needs a Look instead of being hidden.",
-  "Jobs in Needs a Look: each search carries on where the last one stopped, and postings that are gone are marked closed.",
-  "Alert emails: Monster and Glassdoor jobs get their own link, and the Claude search saves clean links too."
+  "A job is only marked closed when the hiring site's own page is gone. A dead job board link leaves it in Needs a Look. Closed jobs now say why.",
+  "If you picked No travel at all: vague wording, like travel if required, goes to Needs a Look instead of being hidden.",
+  "Each search carries on with the Needs a Look jobs where the last one stopped, and alert email jobs get clean links."
  ]
 }
