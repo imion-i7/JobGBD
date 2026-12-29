@@ -1,13 +1,13 @@
 {
  "app": "JobGBD",
- "v": 14,
- "name": "1.2.4",
- "size": 1119910,
- "sha256": "81ed0cec9d93a6770ab384ecaba1ada4503423ef558e3ed2e5e6a2a97112d8f1",
+ "v": 15,
+ "name": "1.2.5",
+ "size": 1124091,
+ "sha256": "476cf0f14657fe389c6b44b38b6db37aef640ea231f1b48ab47b9337900913ed",
  "notes": [
-  "Fewer missed jobs: a job is only treated as a repeat when the whole company name matches, closed jobs can come back when they're posted again, and jobs in different cities count separately when you search near home.",
-  "When it isn't sure, both jobs stay, and the second one goes to Possible Duplicates.",
-  "Job alert emails are read once, and jobs it can't read go to Needs a Look.",
-  "Results now names the titles that didn't match your words."
+  "If a posting never says whether the job is remote, it now waits in Needs a Look with an Ask if it's remote tag, instead of being left out.",
+  "Network and other matching titles that mention AI are no longer hidden. AI-building jobs still are, if you chose that.",
+  "Searches are faster. Waiting jobs are no longer looked up on Indeed by name, which almost never found them.",
+  "Needs a Look now shows the best-sounding titles first, and a Claude search reads those first."
  ]
 }
