@@ -1,12 +1,18 @@
 # JobGBD
 
-**Version 1.0.4**
+**[Open JobGBD in Claude](https://claude.ai/artifact/CSxYDx2rJv1T5owfhZJL58)** (version 1.0.4)
 
 Pulls in jobs. Reads the fine print. Throws the bad ones into a black hole.
 
 JobGBD is a job search app that runs inside Claude. It reads job postings, scores them against your resume and keeps your notes and applications in one place. It never applies, emails or contacts anyone for you.
 
 **JobGBD is made for a paid Claude plan, and it isn't meant to be used without one.** There is a Free plan mode, but it's only an option. Many parts won't work with it, and a free account may not be able to make a working copy.
+
+## Get the app
+
+1. In the Claude desktop app, open **https://claude.ai/artifact/CSxYDx2rJv1T5owfhZJL58**
+2. Press **Duplicate** to make your own private copy, then open that copy.
+3. Pick **Basic** setup. It walks you through your resume, job titles and connections.
 
 This page holds the app's update files and the small add-on for its local search, which uses the AI on your own PC. You don't need the add-on for the Claude Plan search.
 
