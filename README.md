@@ -66,6 +66,10 @@ You can also put the Claude search on a schedule for the days you pick.
 
 ## Install the add-on
 
+**Why is there an add-on?** The local search has to talk to the AI app on your PC, and a page in Claude can't do that by itself. The other way is to give the page full access to your computer, but Claude doesn't let anyone share a page publicly if it asks for that. So JobGBD uses this small add-on instead. It's safer for you too, because it can only do the few things listed under [What the add-on can do](#what-the-add-on-can-do).
+
+You only need it for the local search. The Claude Plan search works without it.
+
 1. **[Download the add-on](https://github.com/imion-i7/JobGBD/raw/main/jobgbd-helper.mcpb)**
 2. In the Claude desktop app, open **Settings**, then **Desktop app**.
 3. Next to **Extensions**, press **Manage**.
@@ -80,7 +84,7 @@ Your copy doesn't update by itself. In JobGBD, open **Settings**, then **App**, 
 
 No add-on? [Download the update file](https://github.com/imion-i7/JobGBD/raw/main/jobgbd-update.gz) and pick it in the same place.
 
-## What it can do
+## What the add-on can do
 
 - Talk to Ollama, LM Studio, Jan, GPT4All or a similar AI app on your own computer.
 - Read public web pages over https, for job postings and the We Work Remotely job feed.
