@@ -4,6 +4,10 @@
 
 Pulls in jobs. Reads the fine print. Throws the bad ones into a black hole.
 
+![The JobGBD main screen: folders on the left, job cards with match scores, and the black hole in the corner](screenshot.png)
+
+*This one is set up for network jobs. Yours follows the job titles and folders you pick.*
+
 JobGBD is a job search app that runs inside Claude. It reads job postings, scores them against your resume and keeps your notes and applications in one place. It never applies, emails or contacts anyone for you.
 
 **JobGBD is made for a paid Claude plan, and it isn't meant to be used without one.** There is a Free plan mode, but it's only an option. Many parts won't work with it, and a free account may not be able to make a working copy.
