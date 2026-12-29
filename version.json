@@ -1,10 +1,10 @@
 {
  "app": "JobGBD",
- "v": 8,
- "name": "1.0.4",
- "size": 1102288,
- "sha256": "bcbaad584bbbfc03e690c260c6625e6fd0a198bd685aad20b5296fc2ec13862a",
+ "v": 9,
+ "name": "1.1",
+ "size": 1105325,
+ "sha256": "f9ee40dd7b1f82bd4fbf1ba1067894de63a0d0f726b4ac9bb76fdbbe2332415d",
  "notes": [
-  "The black hole sits evenly between the folder menu and the bottom of the window when there aren't many folders"
+  "Save your jobs to a spreadsheet: Settings, App tab. Pick the jobs you applied to, or all of them."
  ]
 }
