@@ -1,12 +1,13 @@
 {
  "app": "JobGBD",
- "v": 13,
- "name": "1.2.3",
- "size": 1116151,
- "sha256": "f3a095f2b503f1d229e33bcac740f25d3f89d0945867bf5cfc826e1300189057",
+ "v": 14,
+ "name": "1.2.4",
+ "size": 1119910,
+ "sha256": "81ed0cec9d93a6770ab384ecaba1ada4503423ef558e3ed2e5e6a2a97112d8f1",
  "notes": [
-  "A job is only marked closed when the hiring site's own page is gone. A dead job board link leaves it in Needs a Look. Closed jobs now say why.",
-  "If you picked No travel at all: vague wording, like travel if required, goes to Needs a Look instead of being hidden.",
-  "Each search carries on with the Needs a Look jobs where the last one stopped, and alert email jobs get clean links."
+  "Fewer missed jobs: a job is only treated as a repeat when the whole company name matches, closed jobs can come back when they're posted again, and jobs in different cities count separately when you search near home.",
+  "When it isn't sure, both jobs stay, and the second one goes to Possible Duplicates.",
+  "Job alert emails are read once, and jobs it can't read go to Needs a Look.",
+  "Results now names the titles that didn't match your words."
  ]
 }
