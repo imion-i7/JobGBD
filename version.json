@@ -1,12 +1,12 @@
 {
  "app": "JobGBD",
- "v": 10,
- "name": "1.2",
- "size": 1112203,
- "sha256": "6bdc5af2749fcf3907d0cb29391886acc71deb3c1e506c367c935a45d893723f",
+ "v": 11,
+ "name": "1.2.1",
+ "size": 1112460,
+ "sha256": "d314233ca604b49c5fec7548abd0c48723c5839dfe198c1321e630172c55ea6c",
  "notes": [
   "Jobs in Needs a Look: each search now carries on where the last one stopped, and takes short breaks when Indeed stops answering.",
   "Postings that are gone are marked closed. You can still see them in Left Out and move them back.",
-  "Monster and Glassdoor alert emails now give each job its own link."
+  "Alert emails: Monster and Glassdoor jobs now get their own link, and the Claude search saves clean links too."
  ]
 }
