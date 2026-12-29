@@ -1,10 +1,12 @@
 {
  "app": "JobGBD",
- "v": 9,
- "name": "1.1",
- "size": 1105325,
- "sha256": "f9ee40dd7b1f82bd4fbf1ba1067894de63a0d0f726b4ac9bb76fdbbe2332415d",
+ "v": 10,
+ "name": "1.2",
+ "size": 1112203,
+ "sha256": "6bdc5af2749fcf3907d0cb29391886acc71deb3c1e506c367c935a45d893723f",
  "notes": [
-  "Save your jobs to a spreadsheet: Settings, App tab. Pick the jobs you applied to, or all of them."
+  "Jobs in Needs a Look: each search now carries on where the last one stopped, and takes short breaks when Indeed stops answering.",
+  "Postings that are gone are marked closed. You can still see them in Left Out and move them back.",
+  "Monster and Glassdoor alert emails now give each job its own link."
  ]
 }
