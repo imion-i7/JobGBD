@@ -1,12 +1,12 @@
 {
  "app": "JobGBD",
- "v": 16,
- "name": "1.2.6",
- "size": 1129591,
- "sha256": "6a9b842e68ca55c808158d75b4ed47f4070ef87849c2bee7cf67ecf83636f36f",
+ "v": 17,
+ "name": "1.2.7",
+ "size": 1132218,
+ "sha256": "c6853970be6cd2e1038756d6ad6bc54f9b1b7fe8e8eeccce07d8326157369680",
  "notes": [
-  "New Likely Expired folder. Jobs whose page says they're closed or no longer available move there with the reason, and you can move any of them back.",
-  "The local search now opens the links of jobs already in your folders once a day to see if they're still up. Tick only Check my saved jobs to do just that.",
-  "New Mark expired button on each job, for links JobGBD can't open itself."
+  "JobGBD uses a lot less of your PC while it sits open. The animations never draw more than 60 times a second now, even on a faster screen.",
+  "New Graphics section in settings, under UI, with a quality slider from 60 down to 30 frames a second.",
+  "New option to pause the animations when you're using another window. It starts off."
  ]
 }

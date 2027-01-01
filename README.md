@@ -1,6 +1,6 @@
 # JobGBD
 
-**[Open JobGBD in Claude](https://claude.ai/artifact/CSxYDx2rJv1T5owfhZJL58)** (version 1.2.6)
+**[Open JobGBD in Claude](https://claude.ai/artifact/CSxYDx2rJv1T5owfhZJL58)** (version 1.2.7)
 
 Pulls in jobs. Reads the fine print. Throws the bad ones into a black hole.
 
