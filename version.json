@@ -1,13 +1,12 @@
 {
  "app": "JobGBD",
- "v": 15,
- "name": "1.2.5",
- "size": 1124091,
- "sha256": "476cf0f14657fe389c6b44b38b6db37aef640ea231f1b48ab47b9337900913ed",
+ "v": 16,
+ "name": "1.2.6",
+ "size": 1129591,
+ "sha256": "6a9b842e68ca55c808158d75b4ed47f4070ef87849c2bee7cf67ecf83636f36f",
  "notes": [
-  "If a posting never says whether the job is remote, it now waits in Needs a Look with an Ask if it's remote tag, instead of being left out.",
-  "Network and other matching titles that mention AI are no longer hidden. AI-building jobs still are, if you chose that.",
-  "Searches are faster. Waiting jobs are no longer looked up on Indeed by name, which almost never found them.",
-  "Needs a Look now shows the best-sounding titles first, and a Claude search reads those first."
+  "New Likely Expired folder. Jobs whose page says they're closed or no longer available move there with the reason, and you can move any of them back.",
+  "The local search now opens the links of jobs already in your folders once a day to see if they're still up. Tick only Check my saved jobs to do just that.",
+  "New Mark expired button on each job, for links JobGBD can't open itself."
  ]
 }
